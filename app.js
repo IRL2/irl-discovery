@@ -5,16 +5,19 @@ const port = process.env.PORT || 3001;
 /** @type {Map<string, any>} */
 const servers = new Map();
 
-app.get("/", (req, res) => res.type('json').send(JSON.stringify(servers)));
+app.get("/", (req, res) => {
+  const data = Array.from(value.entries());
+  res.type('json').send(data);
+});
 
 app.post("/", (req, res) => {
   const data = JSON.parse(req);
   const code = servers.size.toString();
   servers.set(code, data);
 
-  res.type("json").send(JSON.stringify({
+  res.type("json").send({
     code,
-  }));
+  });
 });
 
 const server = app.listen(port, () => console.log(`Example app listening on port ${port}!`));
