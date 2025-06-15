@@ -2,7 +2,20 @@ const express = require("express");
 const app = express();
 const port = process.env.PORT || 3001;
 
-app.get("/", (req, res) => res.type('html').send(html));
+/** @type {Map<string, any>} */
+const servers = new Map();
+
+app.get("/", (req, res) => res.type('json').send(JSON.stringify(servers)));
+
+app.post("/", (req, res) => {
+  const data = JSON.parse(req);
+  const code = servers.size.toString();
+  servers.set(code, data);
+
+  res.type("json").send(JSON.stringify({
+    code,
+  }));
+});
 
 const server = app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
