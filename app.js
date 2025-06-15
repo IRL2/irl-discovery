@@ -1,5 +1,6 @@
 const express = require("express");
 const app = express();
+app.use(express.json());
 const port = process.env.PORT || 3001;
 
 /** @type {Map<string, any>} */
@@ -11,7 +12,7 @@ app.get("/", (req, res) => {
 });
 
 app.post("/", (req, res) => {
-  const data = JSON.parse(req);
+  const data = req.body;
   const code = servers.size.toString();
   servers.set(code, data);
 
