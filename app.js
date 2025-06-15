@@ -6,7 +6,7 @@ const port = process.env.PORT || 3001;
 const servers = new Map();
 
 app.get("/", (req, res) => {
-  const data = Array.from(value.entries());
+  const data = Array.from(servers.entries());
   res.type('json').send(data);
 });
 
