@@ -12,13 +12,26 @@ app.get("/", (req, res) => {
 });
 
 app.post("/", (req, res) => {
-  const data = req.body;
+  const { data } = req.body;
   const code = servers.size.toString();
   servers.set(code, data);
 
-  res.type("json").send({
-    code,
-  });
+  res.type("json").send({ code, data });
+});
+
+app.put("/", (req, res) => {
+  const { data, code } = req.body;
+  servers.set(code, data);
+
+  res.type("json").send({ code, data });
+});
+
+app.delete("/", (req, res) => {
+  const { code } = req.body;
+  const data = servers.get(code);
+  servers.delete(code);
+
+  res.type("json").send({ code, data });
 });
 
 const server = app.listen(port, () => console.log(`Example app listening on port ${port}!`));
