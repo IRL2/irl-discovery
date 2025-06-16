@@ -46,6 +46,11 @@ app.get("/item/:id", (req, res) => {
   res.type("json").send(data);
 });
 
+app.get("/go/:id", (req, res) => {
+  const data = servers.get(req.params.id);
+  res.redirect(data.web);
+});
+
 const server = app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 server.keepAliveTimeout = 120 * 1000;
