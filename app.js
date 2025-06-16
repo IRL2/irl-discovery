@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 require('express-ws')(app);
 app.use(express.json());
+app.use(require('cors')());
 const port = process.env.PORT || 3001;
 
 /** @type {Map<string, any>} */
