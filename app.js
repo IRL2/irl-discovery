@@ -1,6 +1,7 @@
 const express = require("express");
 const app = express();
 require('express-ws')(app);
+app.set("trust proxy", true);
 app.use(express.json());
 app.use(require('cors')());
 const port = process.env.PORT || 3001;
@@ -24,7 +25,7 @@ app.ws("/", function(ws, req) {
   ws.on("message", function(msg) {
     try {
       const data = JSON.parse(msg);
-      servers.set(id, data);
+      servers.set(id, { ...data, ip: req.ip });
     } catch (e) {
       ws.send(e.toString());
     }
@@ -41,7 +42,8 @@ app.get("/", (req, res) => {
 
   elements.push("<ul>");
   for (const [code, data] of servers.entries()) {
-    elements.push(`<li><b>${code}:</b> <a href="${data.web}">${data.name}</a></li>`);
+    const status = data.ip == req.ip ? "neighbour" : "unavailable";
+    elements.push(`<li><b>${code}:</b> <a href="${data.web}">${data.name}</a> (${status})</li>`);
   }
   elements.push("</ul>");
 
