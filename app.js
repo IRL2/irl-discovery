@@ -51,7 +51,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/list", (req, res) => {
-  const data = Array.from(servers.entries());
+  const data = Array.from(servers.entries().map(([code, info]) => ({ code, info })));
   res.type('json').send(data);
 });
 
