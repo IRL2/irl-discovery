@@ -43,7 +43,7 @@ app.get("/", (req, res) => {
   elements.push("<ul>");
   for (const [code, data] of servers.entries()) {
     const status = data.ip == req.ip ? "neighbour" : "unavailable";
-    elements.push(`<li><b>${code}:</b> <a href="${data.web}">${data.name}</a> (${status})</li>`);
+    elements.push(`<li><b>${code}:</b> <a href="${data.https}">${data.name}</a> (${status})</li>`);
   }
   elements.push("</ul>");
 
