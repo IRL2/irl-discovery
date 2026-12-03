@@ -1,6 +1,6 @@
 const express = require("express");
 const app = express();
-require('express-ws')(app);
+const expressWs = require('express-ws')(app);
 app.set("trust proxy", true);
 app.use(express.json());
 app.use(require('cors')());
@@ -22,6 +22,9 @@ app.ws("/", function(ws, req) {
   const id = random_id();
   ws.send(JSON.stringify({ id }));
 
+  ws.isAlive = true;
+  ws.on("pong", () => { ws.isAlive = true; });
+
   ws.on("message", function(msg) {
     try {
       const data = JSON.parse(msg);
@@ -36,6 +39,21 @@ app.ws("/", function(ws, req) {
     servers.delete(id);
   });
 });
+
+// Ping every connection, and drop any that didn't answer the previous ping. A server that loses power or its
+// network never closes its connection, so without this its entry stays listed until this service restarts.
+// WebSocket clients (browsers, Python websockets, .NET) answer pings automatically.
+const PING_SECONDS = Number(process.env.PING_SECONDS) || 30;
+setInterval(() => {
+  for (const ws of expressWs.getWss().clients) {
+    if (!ws.isAlive) {
+      ws.terminate();  // emits "close", which removes the entry
+      continue;
+    }
+    ws.isAlive = false;
+    ws.ping();
+  }
+}, PING_SECONDS * 1000);
 
 app.get("/", (req, res) => {
   const elements = [];
